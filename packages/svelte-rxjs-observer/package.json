@@ -26,7 +26,10 @@
 		"url": "https://www.github.com/AlexAegis"
 	},
 	"homepage": "https://www.github.com/AlexAegis/svelte-rxjs-observer#readme",
-	"repository": "github:AlexAegis/svelte-rxjs-observer",
+	"repository": {
+		"url": "git+https://github.com/AlexAegis/svelte-rxjs-observer.git",
+		"type": "git"
+	},
 	"bugs": {
 		"url": "https://www.github.com/AlexAegis/svelte-rxjs-observer/issues"
 	},
@@ -49,12 +52,14 @@
 		"dist"
 	],
 	"scripts": {
+		"build": "turbo run build-lib_ --concurrency 16 --filter svelte-rxjs-observer",
+		"build-lib_": "svelte-package --input src",
 		"lint:depcheck": "turbo run lint:depcheck_ --concurrency 6 --cache-dir .cache/turbo --filter svelte-rxjs-observer",
 		"lint:depcheck__": "depcheck",
 		"lint:es": "turbo run lint:es_ --concurrency 16 --filter svelte-rxjs-observer",
-		"lint:es_": "eslint --max-warnings=0 --no-error-on-unmatched-pattern .",
 		"lint:es:fix": "turbo run lint:es:fix_ --concurrency 16 --filter svelte-rxjs-observer",
 		"lint:es:fix_": "eslint --fix --no-error-on-unmatched-pattern .",
+		"lint:es_": "eslint --max-warnings=0 --no-error-on-unmatched-pattern .",
 		"lint:format": "turbo run lint:format_ --concurrency 16 --filter svelte-rxjs-observer",
 		"lint:format_": "prettier --cache-location .cache/prettier --plugin prettier-plugin-svelte --plugin prettier-plugin-tailwindcss --check .",
 		"lint:md": "turbo run lint:md_ --concurrency 16 --filter svelte-rxjs-observer",
@@ -73,11 +78,9 @@
 		"publint": "BUILD_REASON='publish' turbo run publint_ --concurrency 16 --filter svelte-rxjs-observer",
 		"publint_": "publint",
 		"test": "turbo run test_ --concurrency 16 --filter svelte-rxjs-observer",
-		"test_": "vitest --passWithNoTests --coverage --run",
 		"test:watch": "vitest --passWithNoTests --coverage",
+		"test_": "vitest --passWithNoTests --coverage --run",
 		"all": "BUILD_REASON='publish' turbo run all_ --concurrency 16 --filter svelte-rxjs-observer",
-		"build": "turbo run build-lib_ --concurrency 16 --cache-dir .cache/turbo --filter svelte-rxjs-observer",
-		"build-lib_": "svelte-package --input src",
 		"format": "turbo run format_ --concurrency 16 --filter svelte-rxjs-observer",
 		"format_": "prettier --cache-location .cache/prettier --plugin prettier-plugin-svelte --plugin prettier-plugin-tailwindcss --write ."
 	},
@@ -96,13 +99,13 @@
 		"svelte": "^4.0.0 || ^5.0.0"
 	},
 	"devDependencies": {
-		"@alexaegis/eslint-config-svelte": "^0.18.1",
-		"@alexaegis/eslint-config-vitest": "^0.18.1",
-		"@alexaegis/prettier-config": "^0.18.1",
-		"@alexaegis/stylelint-config": "^0.18.1",
-		"@alexaegis/svelte-config": "^0.18.1",
-		"@alexaegis/ts": "^0.18.1",
-		"@alexaegis/vitest": "^0.18.1",
+		"@alexaegis/eslint-config-svelte": "^0.18.4",
+		"@alexaegis/eslint-config-vitest": "^0.18.4",
+		"@alexaegis/prettier-config": "^0.18.4",
+		"@alexaegis/stylelint-config": "^0.18.4",
+		"@alexaegis/svelte-config": "^0.18.4",
+		"@alexaegis/ts": "^0.18.4",
+		"@alexaegis/vitest": "^0.18.4",
 		"@sveltejs/package": "^3.0.1",
 		"@testing-library/svelte": "^5.4.2",
 		"@types/node": "^24.19.2",
